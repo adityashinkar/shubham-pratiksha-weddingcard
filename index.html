@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shubham &amp; Pratiksha — Wedding Invitation</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #16110e; color: #f7efe6; text-align: center; }
+    .wrap { max-width: 520px; margin: 0 auto; padding: 24px 16px 48px; }
+    img { width: 100%; border-radius: 14px; margin: 12px 0; display: block; object-fit: cover; }
+    button { padding: 10px 18px; border-radius: 999px; border: 0; background: #d4a359; color: #16110e; font-weight: 700; cursor: pointer; margin: 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <button id="langBtn" type="button">मराठी / EN</button>
+    <h1 id="title">Shubham &amp; Pratiksha</h1>
+    <p id="details">January 29, 2027 · Shivratna Lawns, Dhule</p>
+    <div id="countdown"></div>
+
+    <button id="openBtn" type="button">Open Invitation &amp; Play Song</button>
+    <audio id="bgAudio" src="song.mpeg" preload="metadata" loop></audio>
+
+    <img src="1000021450.jpeg" alt="Shubham and Pratiksha" />
+    <img src="1000021452.jpeg" alt="Wedding moments" />
+    <img src="1000021453.jpeg" alt="Shivratna Lawns Dhule" />
+  </div>
+
+  <script>
+    const target = new Date("2027-01-29T00:00:00").getTime();
+    const cd = document.getElementById("countdown");
+    const updateCd = () => {
+      const diff = Math.max(0, target - Date.now());
+      const days = Math.floor(diff / 86400000);
+      cd.textContent = days + " days to go";
+    };
+    updateCd();
+    setInterval(updateCd, 60000);
+
+    document.getElementById("openBtn").addEventListener("click", () => {
+      document.getElementById("bgAudio").play().catch(() => {});
+    });
+
+    let marathi = false;
+    document.getElementById("langBtn").addEventListener("click", () => {
+      marathi = !marathi;
+      document.getElementById("title").textContent = marathi ? "शुभम आणि प्रतीक्षा" : "Shubham & Pratiksha";
+      document.getElementById("details").textContent = marathi
+        ? "२९ जानेवारी २०२७ · शिवरत्ना लॉन्स, धुळे"
+        : "January 29, 2027 · Shivratna Lawns, Dhule";
+      document.getElementById("openBtn").textContent = marathi ? "निमंत्रण पहा व गाणे वाजवा" : "Open Invitation & Play Song";
+    });
+  </script>
+</body>
+</html>
